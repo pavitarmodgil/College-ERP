@@ -34,16 +34,16 @@ Role is always read from the DB, never trusted from the frontend.
 
 All passwords: admin → `admin123` · teacher → `teacher123` · student → `student123`
 
-**Admins:** pavitarmodgil001@gmail.com · admin2@uni.com
+**Admins:** admin@uni.com · admin2@uni.com
 
-**Teachers:** pavitar0883.becse24@chitkara.edu.in (TCH001, 2 courses) · harveen.kaur@uni.com (TCH002, mustReset) · rajesh.patel@uni.com (TCH003, ECE) · priya.sharma@uni.com (TCH004, ME) · guest.instructor@uni.com (TCH005) · unassigned.teacher@uni.com (TCH006, **0 courses**) · demo.teacher@uni.com (TCH010) · abheyjeet100@gmail.com (TCH100, legacy, 2 courses)
+**Teachers:** pavitar.modgil@uni.com (TCH001, 2 courses) · harveen.kaur@uni.com (TCH002, mustReset) · rajesh.patel@uni.com (TCH003, ECE) · priya.sharma@uni.com (TCH004, ME) · guest.instructor@uni.com (TCH005) · unassigned.teacher@uni.com (TCH006, **0 courses**) · demo.teacher@uni.com (TCH010) · abheyjeet@uni.com (TCH100, legacy, 2 courses)
 
 **Students (persona-based — deliberately spread across the risk spectrum):**
 
 | ID | Email | Persona |
 |---|---|---|
 | STU003 | aseem.kamra@uni.com | Legacy, no name · **100% attendance** |
-| STU100 | pavitarmodgil1512@gmail.com | Primary demo · ~93% · full data |
+| STU100 | demo.student@uni.com | Primary demo · ~93% · full data |
 | STU004 | maya.singh@uni.com | Electives only · 100% |
 | STU005 | arjun.verma@uni.com | **High performer** — all `O`, GPA 10.0 |
 | STU006 | poor.performer@uni.com | **At-risk** — ~57–64% attendance |

@@ -56,10 +56,10 @@ The API runs on `http://localhost:4000` and the client on `http://localhost:5173
 
 | Email | Role | Password | Notes |
 |---|---|---|---|
-| `pavitarmodgil001@gmail.com` | Admin | `admin123` | |
-| `pavitar0883.becse24@chitkara.edu.in` | Teacher (TCH001) | `teacher123` | 2 courses |
-| `abheyjeet100@gmail.com` | Teacher (TCH100) | `teacher123` | 2 courses |
-| `pavitarmodgil1512@gmail.com` | Student (STU100) | `student123` | Demo — 4 courses, full data |
+| `admin@uni.com` | Admin | `admin123` | |
+| `pavitar.modgil@uni.com` | Teacher (TCH001) | `teacher123` | 2 courses |
+| `abheyjeet@uni.com` | Teacher (TCH100) | `teacher123` | 2 courses |
+| `demo.student@uni.com` | Student (STU100) | `student123` | Demo — 4 courses, full data |
 | `arjun.verma@uni.com` | Student (STU005) | `student123` | High performer — GPA 10.0 |
 | `poor.performer@uni.com` | Student (STU006) | `student123` | At-risk — low attendance + grades |
 | `no.courses@uni.com` | Student (STU009) | `student123` | Empty-dashboard edge case |
