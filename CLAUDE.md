@@ -422,28 +422,28 @@ The seed opens with a **pre-flight block** that frees `studentId`/`teacherId` va
 
 | Email | Notes |
 |---|---|
-| `pavitarmodgil001@gmail.com` | Primary admin (no firstName/lastName) |
+| `admin@uni.com` | Primary admin (no firstName/lastName) |
 | `admin2@uni.com` | Secondary Admin |
 
 **Teachers** (password: `teacher123`):
 
 | Email | ID | Department | Notes |
 |---|---|---|---|
-| `pavitar0883.becse24@chitkara.edu.in` | TCH001 | CSE | Primary teacher account — 2 courses |
+| `pavitar.modgil@uni.com` | TCH001 | CSE | Primary teacher account — 2 courses |
 | `harveen.kaur@uni.com` | TCH002 | CSE | `mustResetPassword: true` |
 | `rajesh.patel@uni.com` | TCH003 | ECE | |
 | `priya.sharma@uni.com` | TCH004 | ME | |
 | `guest.instructor@uni.com` | TCH005 | CSE | Part-time |
 | `unassigned.teacher@uni.com` | TCH006 | ECE | **0 courses** — edge case |
 | `demo.teacher@uni.com` | TCH010 | CSE | |
-| `abheyjeet100@gmail.com` | TCH100 | CSE | Legacy, no name — 2 courses |
+| `abheyjeet@uni.com` | TCH100 | CSE | Legacy, no name — 2 courses |
 
 **Students** (password: `student123`):
 
 | Email | ID | Department | Persona |
 |---|---|---|---|
 | `aseem.kamra@uni.com` | STU003 | CSE | Legacy (no name) · **100% attendance** · 4 CSE courses |
-| `pavitarmodgil1512@gmail.com` | STU100 | CSE | Primary demo student · ~93% · full academic data |
+| `demo.student@uni.com` | STU100 | CSE | Primary demo student · ~93% · full academic data |
 | `maya.singh@uni.com` | STU004 | CSE | Electives only · 100% attendance |
 | `arjun.verma@uni.com` | STU005 | ECE | **High performer** — all `O`, GPA 10.0 · cross-dept CSE enrollment |
 | `poor.performer@uni.com` | STU006 | CSE | **At-risk** — ~57–64% attendance, barely-passing grades |

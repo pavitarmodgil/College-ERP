@@ -74,7 +74,6 @@ async function main() {
     where: {
       email: {
         in: [
-          'aseemkamra22@gmail.com',   // STU100 → moving to pavitarmodgil1512@gmail.com
           'rohan.sharma@uni.com',
           'kavya.nair@uni.com',
           'aditya.verma@uni.com',
@@ -88,6 +87,19 @@ async function main() {
     },
     data: { studentId: null },
   })
+  // The primary demo accounts moved from personal addresses to @uni.com ones.
+  // Free their IDs from whichever older account still holds them, so this seed
+  // also runs on databases seeded before the move.
+  for (const [field, id, email] of [
+    ['teacherId', 'TCH001', 'pavitar.modgil@uni.com'],
+    ['teacherId', 'TCH100', 'abheyjeet@uni.com'],
+    ['studentId', 'STU100', 'demo.student@uni.com'],
+  ]) {
+    await prisma.user.updateMany({
+      where: { [field]: id, NOT: { email } },
+      data: { [field]: null },
+    })
+  }
   console.log('✓ Pre-flight ID cleanup')
 
   const [adminPwd, teacherPwd, studentPwd] = await Promise.all([
@@ -119,9 +131,9 @@ async function main() {
   // ── Admins ────────────────────────────────────────────────────────────────
   const [adminPav] = await Promise.all([
     prisma.user.upsert({
-      where: { email: 'pavitarmodgil001@gmail.com' },
+      where: { email: 'admin@uni.com' },
       update: {},
-      create: { email: 'pavitarmodgil001@gmail.com', password: adminPwd, role: 'ADMIN' },
+      create: { email: 'admin@uni.com', password: adminPwd, role: 'ADMIN' },
     }),
     prisma.user.upsert({
       where: { email: 'admin2@uni.com' },
@@ -141,10 +153,10 @@ async function main() {
   const [tch1, tch2, tch3, tch4, tch5, tch6, tch10, tch100] = await Promise.all([
     // TCH001 — Pavitar Modgil (CSE, your teacher account)
     prisma.user.upsert({
-      where: { email: 'pavitar0883.becse24@chitkara.edu.in' },
+      where: { email: 'pavitar.modgil@uni.com' },
       update: { firstName: 'Pavitar', lastName: 'Modgil', teacherId: 'TCH001', departmentId: cseDept.id },
       create: {
-        email: 'pavitar0883.becse24@chitkara.edu.in',
+        email: 'pavitar.modgil@uni.com',
         firstName: 'Pavitar',
         lastName: 'Modgil',
         password: teacherPwd,
@@ -240,10 +252,10 @@ async function main() {
     }),
     // TCH100 — Abheyjeet (CSE, legacy, no name)
     prisma.user.upsert({
-      where: { email: 'abheyjeet100@gmail.com' },
+      where: { email: 'abheyjeet@uni.com' },
       update: { password: teacherPwd },
       create: {
-        email: 'abheyjeet100@gmail.com',
+        email: 'abheyjeet@uni.com',
         password: teacherPwd,
         role: 'TEACHER',
         teacherId: 'TCH100',
@@ -269,10 +281,10 @@ async function main() {
 
   // STU100 — Pavitar Modgil (CSE, your student account — 4 courses, full academic data)
   const stuDemo = await prisma.user.upsert({
-    where: { email: 'pavitarmodgil1512@gmail.com' },
+    where: { email: 'demo.student@uni.com' },
     update: { studentId: 'STU100', firstName: 'Pavitar', lastName: 'Modgil', departmentId: cseDept.id },
     create: {
-      email: 'pavitarmodgil1512@gmail.com',
+      email: 'demo.student@uni.com',
       firstName: 'Pavitar',
       lastName: 'Modgil',
       password: studentPwd,
@@ -832,10 +844,10 @@ async function main() {
   console.log('─────────────────────────────────────────────────────')
   console.log('')
   console.log('Test accounts (password shown):')
-  console.log('  Admin  : pavitarmodgil001@gmail.com  admin123')
-  console.log('  Teacher: pavitar0883.becse24@chitkara.edu.in  teacher123  (TCH001 — 2 courses)')
-  console.log('  Teacher: abheyjeet100@gmail.com              teacher123  (TCH100 — 2 courses)')
-  console.log('  Student: pavitarmodgil1512@gmail.com         student123  (STU100 — demo, 4 courses)')
+  console.log('  Admin  : admin@uni.com  admin123')
+  console.log('  Teacher: pavitar.modgil@uni.com  teacher123  (TCH001 — 2 courses)')
+  console.log('  Teacher: abheyjeet@uni.com              teacher123  (TCH100 — 2 courses)')
+  console.log('  Student: demo.student@uni.com         student123  (STU100 — demo, 4 courses)')
   console.log('  Student: aseem.kamra@uni.com         student123  (STU003 — 100% attendance)')
   console.log('  Student: arjun.verma@uni.com         student123  (STU005 — high performer)')
   console.log('  Student: poor.performer@uni.com      student123  (STU006 — at-risk)')
